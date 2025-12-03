@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple E‑Commerce Website</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+    header {
+      background: #111;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px 0;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card h3 {
+      margin: 10px 0;
+    }
+    .card button {
+      background: #111;
+      color: #fff;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      opacity: 0.8;
+    }
+
+    /* CART */
+    #cart-box {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      background: white;
+      padding: 15px;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    #cart-box h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    #cart-items p {
+      margin: 8px 0;
+      font-size: 14px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>My E‑Commerce Store</header>
+
+<div class="container">
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80" />
+      <h3>Stylish Headphones</h3>
+      <p>₹1499</p>
+      <button onclick="addToCart('Stylish Headphones', 1499)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c01?q=80" />
+      <h3>Casual Shoes</h3>
+      <p>₹2599</p>
+      <button onclick="addToCart('Casual Shoes', 2599)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80" />
+      <h3>Men's Jacket</h3>
+      <p>₹3999</p>
+      <button onclick="addToCart('Men\'s Jacket', 3999)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80" />
+      <h3>Smart Watch</h3>
+      <p>₹4999</p>
+      <button onclick="addToCart('Smart Watch', 4999)">Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CART BOX -->
+<div id="cart-box">
+  <h2>Cart</h2>
+  <div id="cart-items"></div>
+  <p><strong>Total: ₹<span id="total">0</span></strong></p>
+</div>
+
+<!-- MINIMAL JS -->
+<script>
+  let total = 0;
+
+  function addToCart(name, price) {
+    const container = document.getElementById("cart-items");
+    const item = document.createElement("p");
+    item.textContent = name + " - ₹" + price;
+    container.appendChild(item);
+
+    total += price;
+    document.getElementById("total").textContent = total;
+  }
+</script>
+
+</body>
+</html>
